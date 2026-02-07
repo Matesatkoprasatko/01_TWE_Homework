@@ -83,6 +83,33 @@ const data ={
 }
 
 
+// Unique ID generator
+
+let findId = 0
+
+for (let i = 0; i < data.bomboloExecutive.length; i++) {
+  if (data.bomboloExecutive[i].id > findId) {
+    findId = data.bomboloExecutive[i].id
+  }
+}
+
+for (let i = 0; i < data.apolloDiscounted.length; i++) {
+  if (data.apolloDiscounted[i].id > findId) {
+    findId = data.apolloDiscounted[i].id
+  }
+}
+
+let uniqueId = findId + 1
+
+function generateUniqueId(employee) {
+  if (!employee.id) {
+    return employee.id = uniqueId++
+  } else {
+    return employee.id
+  }
+}
+
+
 // Bombolo Executive transformation
 
 function bomboloExecutive(data) {
@@ -98,7 +125,7 @@ function bomboloExecutive(data) {
     // data transformation
 
     result.push({
-      id: employee.id,
+      id: generateUniqueId(employee),
       fullname: employee.name.first + " " + employee.name.last,
       totalSalary: employee.salary.fix + employee.salary.bonus,
       company: "Bombolo Executive",
@@ -107,4 +134,43 @@ function bomboloExecutive(data) {
   }
   return result
 }
-console.log(bomboloExecutive(data.bomboloExecutive))
+
+
+// Norway Legion transformation
+
+function norwayLegion(data) {
+  const result = []
+  for (let i = 0; i < data.length; i++) {
+    const employee = data[i]
+
+    if (!employee.jmeno || !employee.plat) {
+      console.error("Chybí jméno nebo plat pro zaměstnance:", employee)
+      continue
+    }
+
+
+    // Salary conversion
+
+    let salaryNumber = "";
+    for (let i = 0; i < employee.plat.length; i++) {
+      if (employee.plat[i] >= '0' && employee.plat[i] <= '9') {
+        salaryNumber += employee.plat[i]
+      }
+    }
+    const salaryNumberConverted = Number(salaryNumber)
+
+
+    // data transformation
+
+    result.push({
+      id: generateUniqueId(employee),
+      fullname: employee.jmeno,
+      totalSalary: employee.salaryNumberConverted,
+      company: "Norway Legion",
+      isActive: employee.detaily.uvazek === "HPP"
+    })
+  }
+  return result
+}
+
+console.log(norwayLegion(data.norwayLegion))
