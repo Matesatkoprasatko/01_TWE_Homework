@@ -81,3 +81,30 @@ const data ={
     { "id": 225, "profile": { "username": "katarina_k", "personal_data": { "full_name": "Katarina Kovac" } }, "finance": { "amount": 92000, "currency": "CZK" } }
   ]
 }
+
+
+// Bombolo Executive transformation
+
+function bomboloExecutive(data) {
+  const result = []
+  for (let i = 0; i < data.length; i++) {
+    const employee = data[i]
+    if (!employee.name || !employee.salary) {
+      console.error("Chybí jméno nebo plat pro zaměstnance:", employee)
+      continue
+    }
+
+
+    // data transformation
+
+    result.push({
+      id: employee.id,
+      fullname: employee.name.first + " " + employee.name.last,
+      totalSalary: employee.salary.fix + employee.salary.bonus,
+      company: "Bombolo Executive",
+      isActive: employee.status === "ACTIVE"
+    })
+  }
+  return result
+}
+console.log(bomboloExecutive(data.bomboloExecutive))
