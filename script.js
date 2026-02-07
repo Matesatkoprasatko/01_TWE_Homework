@@ -110,6 +110,19 @@ function generateUniqueId(employee) {
 }
 
 
+// Exchange rates
+
+function exchangeRate(amount, currency) {
+  if (currency === "USD") {
+    return amount * 22
+  } else if (currency === "EUR") {
+    return amount * 24
+  } else if (currency === "CZK") {
+    return amount
+  }
+}
+
+
 // Bombolo Executive transformation
 
 function bomboloExecutive(data) {
@@ -173,4 +186,33 @@ function norwayLegion(data) {
   return result
 }
 
+
+
+// apolloDiscounted transformation
+
+function apolloDiscounted(data) {
+  const result = []
+  for (let i = 0; i < data.length; i++) {
+    const employee = data[i]
+    if (!employee.profile.personal_data.full_name || !employee.finance.amount) {
+      console.error("Chybí jméno nebo plat pro zaměstnance:", employee)
+      continue
+    }
+
+
+    // data transformation
+
+    result.push({
+      id: generateUniqueId(employee),
+      fullname: employee.profile.personal_data.full_name,
+      totalSalary: exchangeRate(employee.finance.amount, employee.finance.currency),
+      company: "Apollo Discounted",
+      isActive: true
+    })
+  }
+  return result
+}
+
+console.log(bomboloExecutive(data.bomboloExecutive))
 console.log(norwayLegion(data.norwayLegion))
+console.log(apolloDiscounted(data.apolloDiscounted))
