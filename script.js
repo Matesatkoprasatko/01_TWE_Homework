@@ -216,3 +216,23 @@ function apolloDiscounted(data) {
 console.log(bomboloExecutive(data.bomboloExecutive))
 console.log(norwayLegion(data.norwayLegion))
 console.log(apolloDiscounted(data.apolloDiscounted))
+
+
+// Final 
+
+const allEmployees = [];
+const companyA = bomboloExecutive(data.bomboloExecutive);
+const companyB = norwayLegion(data.norwayLegion);
+const companyC = apolloDiscounted(data.apolloDiscounted);
+
+for (let i = 0; i < companyA.length; i++) allEmployees.push(companyA[i]);
+for (let i = 0; i < companyB.length; i++) allEmployees.push(companyB[i]);
+for (let i = 0; i < companyC.length; i++) allEmployees.push(companyC[i]);
+
+console.log("--- TEST RUN ---");
+
+if (allEmployees.length === 75) {
+    console.log("✅ Count OK");
+} else {
+    console.error("❌ Count FAIL");
+}
