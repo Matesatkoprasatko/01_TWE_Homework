@@ -155,4 +155,21 @@ const employeesB = data.norwayLegion
     };
 });
 
-console.log(employeesB);
+
+// Apollo Discounted transformation
+
+const employeesC = data.apolloDiscounted
+  .filter(employee => employee.profile?.personal_data?.full_name && employee.finance?.amount)
+  .map(employee => {
+    const fullName = employee.profile.personal_data.full_name;
+
+    return {
+      id: generateUniqueId(employee),
+      fullName: fullName,
+      totalSalary: exchangeRate(employee.finance.amount, employee.finance.currency),
+      company: "Apollo Discounted",
+      isActive: true
+    };
+});
+
+console.log(employeesC)
