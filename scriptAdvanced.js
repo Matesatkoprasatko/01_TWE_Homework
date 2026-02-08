@@ -94,3 +94,18 @@ function exchangeRate(amount, currency) {
     return amount
   }
 }
+
+
+// Bombolo Executive transformation
+
+const employeesA = data.bomboloExecutive
+  .filter(employee => employee.name && employee.salary) // Filter keeps those with valid name and salary
+  .map(employee => ({ // Map transforms each employee to the correct format
+    id: employee.id,
+    fullName: employee.name.first + " " + employee.name.last,
+    totalSalary: employee.salary.fix + employee.salary.bonus,
+    company: "Bombolo Executive",
+    isActive: employee.status === "ACTIVE"
+}));
+
+console.log(employeesA)
