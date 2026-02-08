@@ -96,16 +96,63 @@ function exchangeRate(amount, currency) {
 }
 
 
+// Unique ID generator
+
+let findId = 0
+
+for (let i = 0; i < data.bomboloExecutive.length; i++) {
+  if (data.bomboloExecutive[i].id > findId) {
+    findId = data.bomboloExecutive[i].id
+  }
+}
+
+for (let i = 0; i < data.apolloDiscounted.length; i++) {
+  if (data.apolloDiscounted[i].id > findId) {
+    findId = data.apolloDiscounted[i].id
+  }
+}
+
+let uniqueId = findId + 1
+
+function generateUniqueId(employee) {
+  if (!employee.id) {
+    return employee.id = uniqueId++
+  } else {
+    return employee.id
+  }
+}
+
+
 // Bombolo Executive transformation
 
 const employeesA = data.bomboloExecutive
   .filter(employee => employee.name && employee.salary) // Filter keeps those with valid name and salary
   .map(employee => ({ // Map transforms each employee to the correct format
-    id: employee.id,
+    id: generateUniqueId(employee),
     fullName: employee.name.first + " " + employee.name.last,
     totalSalary: employee.salary.fix + employee.salary.bonus,
     company: "Bombolo Executive",
     isActive: employee.status === "ACTIVE"
 }));
 
-console.log(employeesA)
+
+// Norway Legion transformation
+
+const employeesB = data.norwayLegion
+  .filter(employee => employee.jmeno && employee.plat) // Described in the first example
+  .map(employee => { // Described in the first example
+    const salary = Number([...employee.plat] // ...employee.plat transforms the number into an array of characters
+      .filter(char => char >= '0' && char <= '9') // Filter keeps only characters in condition. The condition char >= '0' && char <= '9' checks if the character is a digit.
+      .join('')); // Join does the opposite of "..employee.plat" and transforms the array back into a string
+                  // Then Number converts the string into a number
+
+    return {
+      id: generateUniqueId(employee),
+      fullName: employee.jmeno,
+      totalSalary: employee.plat,
+      company: "Norway Legion",
+      isActive: employee.detaily.uvazek === "HPP"
+    };
+});
+
+console.log(employeesB);
