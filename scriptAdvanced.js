@@ -172,4 +172,16 @@ const employeesC = data.apolloDiscounted
     };
 });
 
-console.log(employeesC)
+
+// Final
+
+const allEmployees = [...employeesA, ...employeesB, ...employeesC] // That is "Spread operator". It puts all employees from the three arrays into one array
+console.log(allEmployees);
+
+console.log("--- TEST RUN ---");
+
+if (allEmployees.length === 75) {
+    console.log("✅ Count OK");
+} else {
+    console.error("❌ Count FAIL");
+}
