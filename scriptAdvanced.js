@@ -81,3 +81,16 @@ const data ={
     { "id": 225, "profile": { "username": "katarina_k", "personal_data": { "full_name": "Katarina Kovac" } }, "finance": { "amount": 92000, "currency": "CZK" } }
   ]
 }
+
+
+// Exchange rates
+
+function exchangeRate(amount, currency) {
+  if (currency === "USD") {
+    return amount * 22
+  } else if (currency === "EUR") {
+    return amount * 24
+  } else if (currency === "CZK") {
+    return amount
+  }
+}
